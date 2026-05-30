@@ -1,0 +1,50 @@
+Corrective RAG (Retrieval-Augmented Generation) is a technique that improves standard RAG by adding a verification and correction layer after answer generation.
+
+What is RAG?
+Retrieval-Augmented Generation combines information retrieval with large language models. Instead of relying only on the model's training data, RAG first retrieves relevant documents from a knowledge base, then uses those documents as context when generating an answer. This reduces hallucinations and keeps answers grounded in your own data.
+
+What makes Corrective RAG different?
+Standard RAG follows a linear path: query, retrieve, generate, answer. Corrective RAG adds a critic step after the draft answer is produced. A verification layer checks whether the answer is relevant to the query, supported by retrieved evidence, free of hallucinations, and internally consistent.
+
+If the answer fails verification, the system enters a correction loop. It may refine the search query and retrieve again, or revise the draft answer using critic feedback. This loop continues until the answer passes or a maximum number of iterations is reached.
+
+Architecture steps:
+1. User query is received.
+2. Query understanding optionally rewrites the query for better retrieval.
+3. A retriever searches the vector database for relevant chunks.
+4. Retrieved context is passed to an LLM generator.
+5. A draft answer is produced.
+6. The verification critic evaluates relevance, grounding, hallucination risk, and consistency.
+7. On PASS, the final answer is returned.
+8. On FAIL, the system refines the query, re-retrieves, or revises the answer and retries.
+
+Vector databases used in RAG include Chroma, Pinecone, Weaviate, and FAISS. Embeddings convert text into numerical vectors so similar meaning can be found via cosine similarity search.
+
+This sample knowledge base covers machine learning fundamentals, neural networks, transformers, and RAG concepts for demonstration purposes.
+
+Machine Learning Basics:
+Machine learning is a subset of artificial intelligence where systems learn patterns from data rather than being explicitly programmed for every rule. Supervised learning uses labeled examples. Unsupervised learning finds structure in unlabeled data. Reinforcement learning optimizes actions through rewards.
+
+Neural Networks:
+A neural network consists of layers of interconnected nodes (neurons). Deep learning uses many hidden layers. Backpropagation adjusts weights to minimize loss. Common architectures include feedforward networks, CNNs for images, and RNNs for sequences.
+
+Transformers and Attention:
+The transformer architecture (Vaswani et al., 2017) uses self-attention to weigh relationships between all tokens in a sequence. This enables parallel training and strong performance on language tasks. Models like BERT, GPT, and T5 are transformer-based.
+
+Embeddings:
+Text embeddings map words or sentences into dense vector spaces where semantic similarity corresponds to geometric proximity. Sentence-transformers models like all-MiniLM-L6-v2 are popular for retrieval because they balance speed and quality.
+
+ChromaDB:
+Chroma is an open-source embedding database for AI applications. It stores document chunks with their embeddings and supports similarity search. It can persist data locally, making it ideal for prototypes and local development.
+
+Verification in Corrective RAG:
+The critic layer typically performs four checks. Relevance ensures the answer addresses the user question. Evidence grounding verifies claims appear in retrieved context. Hallucination detection flags unsupported statements. Consistency checks that the answer does not contradict itself.
+
+Correction strategies:
+When retrieval quality is low, query refinement helps find better documents. When retrieval is adequate but the draft is flawed, answer revision with critic feedback improves the output without another search. Maximum iteration limits prevent infinite loops.
+
+Use cases:
+Corrective RAG suits enterprise Q&A over internal documents, customer support with policy grounding, legal and compliance research, medical literature assistants (with appropriate safeguards), and any domain where answer quality and traceability matter.
+
+Best practices:
+Chunk documents with overlap to preserve context across boundaries. Use metadata such as source filename and section. Monitor verification scores over time. Combine semantic search with keyword filters when needed. Always disclose when context is insufficient rather than inventing facts.
